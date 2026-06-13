@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Login Form</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Chelsea+Market&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body style="font-family: &quot;Poppins&quot;, sans-serif">
+    <div class="flex min-h-screen items-center justify-center bg-gray-100">
+      <form
+        class="w-full max-w-sm space-y-4 rounded-lg border border-gray-300 bg-white p-6"
+      >
+        <span
+          class="grid h-12 w-32 place-content-center rounded-lg text-2xl text-green-600 font-chelsea text-center"
+          style="font-family: &quot;Dancing Script&quot;, cursive"
+        >
+          Circle's
+        </span> 
+        <h1
+          style="font-family: &quot;Dancing Script&quot;, cursive"
+          class="text-xl  font-chelsea"
+        >
+          Login to Circle's
+        </h1>
+        <div>
+          <label class="block text-sm font-medium text-gray-900" for="name"
+            >Email</label
+          >
+
+          <input
+            type="email"
+            placeholder="Your name"
+            class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-green-500 focus:ring-2 focus:ring-green-200 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-900" for="name"
+            >Password</label
+          >
+
+          <input
+            type="password"
+            placeholder="Your password"
+            class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-green-500 focus:ring-2 focus:ring-green-200 focus:outline-none"
+          />
+        </div>
+
+        <a
+          href="dashboard.html"
+          class="block w-full rounded-lg border border-green-600 bg-green-600 px-12 py-3 text-center text-sm font-medium text-white"
+        >
+          Login
+        </a>
+        <div class="justify-center text-center align-items-center">
+          <a href="/register.html"
+            ><p class="text-sm hover:text-blue-400">
+              don't have an account yet ?
+            </p></a
+          >
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

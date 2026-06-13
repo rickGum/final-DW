@@ -1,0 +1,181 @@
+<div
+  class="flex-1 overflow-y-auto w-160 rounded-lg bg-white p-4 m-2 no-scrollbar"
+>
+  <div>
+    <h1 class="text-md font-semibold">Home</h1>
+  </div>
+
+  <div class="flex pt-4 gap-4 items-center">
+    <img
+      src="https://randomuser.me/api/portraits/men/1.jpg"
+      alt="profile"
+      class="w-10 h-10 rounded-full border border-green-500"
+    />
+
+    <input
+      id="postInput"
+      type="text"
+      placeholder="Write your text here!"
+      class="border border-green-500 rounded-lg w-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+    />
+
+    <i
+      id="sendBtn"
+      class="ri-send-plane-2-fill text-2xl text-green-500 hover:text-green-300 cursor-pointer"
+    ></i>
+  </div>
+
+  <div class="pt-4">
+    <hr class="border-green-500" />
+  </div>
+  <div id="postsContainer"></div>
+  <div class="pt-4">
+    <div class="flex gap-4 items-center">
+      <img
+        src="img/darwin.png"
+        class="w-10 h-10 rounded-full border border-green-500"
+      />
+      <h2 class="text-md font-medium">Darwin Waterson</h2>
+    </div>
+
+    <div class="pl-14 mt-2">
+      <p class="text-xs text-gray-700">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati
+        itaque dicta vel ut recusandae?
+      </p>
+
+      <div class="flex gap-10 items-center pt-3 text-sm">
+        <div class="flex items-center gap-1">
+          <i class="ri-poker-hearts-fill text-red-500 text-xl"></i>
+          <p>14</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <i class="ri-message-2-line text-green-500 text-xl"></i>
+          <p>20 replies</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="border-green-500 mt-4" />
+
+  <div class="pt-4">
+    <div class="flex gap-4 items-center">
+      <img
+        src="img/anais.jpg"
+        class="w-10 h-10 rounded-full border border-green-500"
+      />
+      <h2 class="text-md font-medium">Anais Errr Waterson</h2>
+    </div>
+
+    <div class="pl-14 mt-2">
+      <p class="text-xs text-gray-700">
+        Exercitationem cupiditate temporibus reiciendis voluptas quas dolorum!
+      </p>
+
+      <img
+        src="/img/content.jpg"
+        class="mt-3 rounded-lg w-full w-20 object-cover"
+      />
+
+      <div class="flex gap-10 items-center pt-3 text-sm">
+        <div class="flex items-center gap-1">
+          <i class="ri-poker-hearts-fill text-red-500 text-xl"></i>
+          <p>14</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <i class="ri-message-2-line text-green-500 text-xl"></i>
+          <p>20 replies</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="border-green-500 mt-4" />
+  <script>
+    const user = {
+      name: "Wira",
+      username: "wiraptra",
+      avatar: "https://randomuser.me/api/portraits/men/1.jpg",
+    };
+
+    const input = document.getElementById("postInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const postsContainer = document.getElementById("postsContainer");
+
+    // Ambil data dari localStorage
+    let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+    // Render semua post
+    function renderPosts() {
+      postsContainer.innerHTML = "";
+
+      posts.forEach((post) => {
+        postsContainer.innerHTML += `
+      <div class="pt-4">
+        <div class="flex gap-4 items-center">
+          <img
+            src="${post.avatar}"
+            class="w-10 h-10 rounded-full border border-green-500"
+          />
+          <div>
+            <h2 class="text-md font-medium">${post.name}</h2>
+            <p class="text-xs text-gray-500">@${post.username}</p>
+          </div>
+        </div>
+
+        <div class="pl-14 mt-2">
+          <p class="text-xs text-gray-700">
+            ${post.text}
+          </p>
+
+          <div class="flex gap-10 items-center pt-3 text-sm">
+            <div class="flex items-center gap-1">
+              <i class="ri-poker-hearts-fill text-red-500 text-xl"></i>
+              <p>0</p>
+            </div>
+
+            <div class="flex items-center gap-1">
+              <i class="ri-message-2-line text-green-500 text-xl"></i>
+              <p>0 replies</p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-green-500 mt-4" />
+      </div>
+    `;
+      });
+    }
+
+    // Submit Post
+    sendBtn.addEventListener("click", () => {
+      const text = input.value.trim();
+
+      if (!text) {
+        alert("Post tidak boleh kosong!");
+        return;
+      }
+
+      const newPost = {
+        name: user.name,
+        username: user.username,
+        avatar: user.avatar,
+        text,
+      };
+
+      posts.unshift(newPost);
+
+      localStorage.setItem("posts", JSON.stringify(posts));
+
+      input.value = "";
+
+      renderPosts();
+    });
+
+    // Render saat halaman dibuka
+    renderPosts();
+  </script>
+</div>
